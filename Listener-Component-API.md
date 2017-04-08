@@ -80,3 +80,24 @@ returning a String object will send it back to the websocket client
 @param `applicationScope` - the Application Scope associated with the incoming connection
     
 
+### onChannelOpen:
+
+    onChannelOpen(channel, connectionManager)
+
+@param channel - String - the channel name
+
+@param connectionManager - see [ConnectionManager API](ConnectionManager-API)
+
+### onChannelClose:
+
+    onChannelClose(channel, connectionManager)
+
+
+### onSubscribe:
+
+    onSubscribe()
+
+
+### onUnsubscribe:
+
+    onUnsubscribe()
