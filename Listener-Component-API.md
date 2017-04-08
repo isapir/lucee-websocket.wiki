@@ -16,29 +16,61 @@ All of the methods are called with named arguments, meaning that using different
 
 @param `response` - javax.websocket.HandshakeResponse - see https://docs.oracle.com/javaee/7/api/javax/websocket/HandshakeResponse.html
 
-@param `sessionScope` - 
+@param `sessionScope` - the Session Scope associated with the incoming connection
 
-@param `applicationScope` -
+@param `applicationScope` - the Application Scope associated with the incoming connection
+
+throwing an exception or returning a false-y value will terminate the incoming connection
 
 ### onOpen:
 
     onOpen(websocket, endpointConfig, sessionScope, applicationScope)[:boolean]
 
-@param - `websocket` - see [WebSocket API](WebSocket-API)
+@param `websocket` - see [WebSocket API](WebSocket-API)
 
-@param `endpointConfig` - javax.websocket.EndpointConfig - see (https://docs.oracle.com/javaee/7/api/javax/websocket/EndpointConfig.html)
+@param `endpointConfig` - javax.websocket.EndpointConfig - see https://docs.oracle.com/javaee/7/api/javax/websocket/EndpointConfig.html
+
+@param `sessionScope` - the Session Scope associated with the incoming connection
+
+@param `applicationScope` - the Application Scope associated with the incoming connection
+
+throwing an exception or returning a false-y value will terminate the incoming connection
 
 ### onMessage:
 
     onMessage(websocket, message, sessionScope, applicationScope)[:string]
 
+@param `websocket` - see [WebSocket API](WebSocket-API)
+
+@param `message` - String
+
+@param `sessionScope` - the Session Scope associated with the incoming connection
+
+@param `applicationScope` - the Application Scope associated with the incoming connection
+
 ### onError:
 
     onError(websocket, throwable, sessionSCope, applicationScope)
+
+@param `websocket` - see [WebSocket API](WebSocket-API)
+
+@param `throwable` - see https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html
+
+@param `sessionScope` - the Session Scope associated with the incoming connection
+
+@param `applicationScope` - the Application Scope associated with the incoming connection
+
 
 ### onClose:
 
     onClose(websocket, closeReason, sessionSCope, applicationScope)
 
+@param `websocket` - see [WebSocket API](WebSocket-API)
+
+@param `closeReason` - javax.websocket.CloseReason - see https://docs.oracle.com/javaee/7/api/javax/websocket/CloseReason.html
+
+@param `sessionScope` - the Session Scope associated with the incoming connection
+
+@param `applicationScope` - the Application Scope associated with the incoming connection
     
 
