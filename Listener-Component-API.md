@@ -10,6 +10,16 @@ onHandshake:
 
     onHandshake(endpointConfig, request, response, sessionScope, applicationScope)[:boolean]
 
+@param `endpointConfig` - javax.websocket.server.ServerEndpointConfig - see https://docs.oracle.com/javaee/7/api/javax/websocket/server/ServerEndpointConfig.html
+
+@param `request` - javax.websocket.server.HandshakeRequest - see https://docs.oracle.com/javaee/7/api/javax/websocket/server/HandshakeRequest.html
+
+@param `response` - javax.websocket.HandshakeResponse - see https://docs.oracle.com/javaee/7/api/javax/websocket/HandshakeResponse.html
+
+@param `sessionScope` - 
+
+@param `applicationScope` -
+
 onOpen:
 
     onOpen(websocket, endpointConfig, sessionScope, applicationScope)[:boolean]
