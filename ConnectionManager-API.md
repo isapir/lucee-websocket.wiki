@@ -1,1 +1,1 @@
-# ConnectionManager API
+The ConnectionManager object keeps track of all of the open connections and channels.
