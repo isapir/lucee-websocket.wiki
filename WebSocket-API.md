@@ -10,11 +10,19 @@ The WebSocket object is passed into many of the event handling methods as an arg
 
 ### getConnectionManager()
 
+see [ConnectionManager API](ConnectionManager-API)
+
 ### getId()
+
+@returns `string` - the WebSocket Session Id. see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getId--
 
 ### getMaxIdleTimeout()
 
+@returns `long` - the idle timeout. see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getMaxIdleTimeout--
+
 ### getOpenSessions()
+
+@returns - all the open WebSocket connections for the raw endpoint. see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getOpenSessions--
 
 ### getRequestURI()
 
@@ -36,6 +44,8 @@ The WebSocket object is passed into many of the event handling methods as an arg
 
 ### unsubscribe(string channel)
 
-### unsubscribeAll(string channel)
+### unsubscribeAll()
 
 
+
+# TODO: add close() and close(reason)
