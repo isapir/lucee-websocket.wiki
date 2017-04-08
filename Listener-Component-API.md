@@ -8,15 +8,15 @@ All of the methods are called with named arguments, meaning that using different
 
 onHandshake:
 
-    onHandshake():[boolean]
+    onHandshake(endpointConfig, request, response, sessionScope, applicationScope)[:boolean]
 
 onOpen:
 
-    onOpen(websocket, endpointConfig, sessionScope, applicationScope):[boolean]
+    onOpen(websocket, endpointConfig, sessionScope, applicationScope)[:boolean]
 
 onMessage:
 
-    onMessage(websocket, message, sessionScope, applicationScope):[string]
+    onMessage(websocket, message, sessionScope, applicationScope)[:string]
 
 onError:
 
