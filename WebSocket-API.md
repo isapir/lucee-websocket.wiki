@@ -16,7 +16,7 @@ see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getBasicRe
 
 ### getConnectionManager()
 
-see [ConnectionManager API](ConnectionManager-API)
+Returns the ConnectionManager for this connection. see [ConnectionManager API](ConnectionManager-API)
 
 ### getId()
 
