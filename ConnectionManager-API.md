@@ -20,15 +20,19 @@ Sends the `message` to all of the subscribers of the Channel `channel`.
 
 Logs the `message` to the `websocket` log with level INFO.
 
-### subscribe(string channel, WebSocket connection)
+### subscribe(string channel, WebSocket connection):int
 
 Subscribes the `connection` to the Channel identified by `channel`. The Channel is created if it does not exist.
 
-### unsubscribe(string channel, WebSocket connection)
+@returns the number of subscribers for the Channel
+
+### unsubscribe(string channel, WebSocket connection):int
 
 Unsubscribes the `connection` from the Channel identified by `channel`. If the Channel is empty it will be closed.
 
+@returns the number of subscribers for the Channel
+
 ### unsubscribeAll(WebSocket connection)
 
-Unsubscribes the `connection` from all of the Channles to which it is subscribed.
+Unsubscribes the `connection` from all of the Channels to which it is subscribed.
 
