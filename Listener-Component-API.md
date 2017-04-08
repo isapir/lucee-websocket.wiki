@@ -12,19 +12,19 @@ onHandshake:
 
 onOpen:
 
-    onOpen():[boolean]
+    onOpen(websocket, endpointConfig, sessionScope, applicationScope):[boolean]
 
 onMessage:
 
-    onMessage():[string]
+    onMessage(websocket, message, sessionScope, applicationScope):[string]
 
 onError:
 
-    onError()
+    onError(websocket, throwable, sessionSCope, applicationScope)
 
 onClose:
 
-    onClose()
+    onClose(websocket, closeReason, sessionSCope, applicationScope)
 
     
 
