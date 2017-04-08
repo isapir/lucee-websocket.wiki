@@ -9,7 +9,7 @@ All of the methods are called with named arguments, meaning that using different
 
 ### onHandshake:
 
-This method is called when a client websocket initiates a connection and performs a "handshake".
+This method is called when a client websocket initiates a connection and performs a "handshake".  It allows you to inspect the values and reject the connection by returning false or throwing an exception.
 
     onHandshake(endpointConfig, request, response, sessionScope, applicationScope)[:boolean]
 
@@ -28,7 +28,7 @@ returning (optional) a falsey value, or throwing an exception will terminate the
 
 ### onOpen:
 
-This method is called when a connection from a client websocket is being opened.
+This method is called when a connection from a client websocket is being opened.  It allows you to inspect the values and reject the connection by returning false or throwing an exception.
 
     onOpen(websocket, endpointConfig, sessionScope, applicationScope)[:boolean]
 
