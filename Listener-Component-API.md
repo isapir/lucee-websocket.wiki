@@ -9,6 +9,8 @@ All of the methods are called with named arguments, meaning that using different
 
 ### onHandshake:
 
+This method is called when a client websocket initiates a connection and performs a "handshake".
+
     onHandshake(endpointConfig, request, response, sessionScope, applicationScope)[:boolean]
 
 @param `endpointConfig` - javax.websocket.server.ServerEndpointConfig - see https://docs.oracle.com/javaee/7/api/javax/websocket/server/ServerEndpointConfig.html
@@ -21,10 +23,12 @@ All of the methods are called with named arguments, meaning that using different
 
 @param `applicationScope` - the Application Scope associated with the incoming connection
 
-returning a falsey value or throwing an exception will terminate the incoming connection
+returning (optional) a falsey value, or throwing an exception will terminate the incoming connection
 
 
 ### onOpen:
+
+This method is called when a connection from a client websocket is being opened.
 
     onOpen(websocket, endpointConfig, sessionScope, applicationScope)[:boolean]
 
@@ -36,10 +40,12 @@ returning a falsey value or throwing an exception will terminate the incoming co
 
 @param `applicationScope` - the Application Scope associated with the incoming connection
 
-returning a falsey value or throwing an exception will terminate the incoming connection
+returning (optional) a falsey value, or throwing an exception will terminate the incoming connection
 
 
 ### onMessage:
+
+This method is called when the client websocket sends a message.  Currently only text messages are implemented.
 
     onMessage(websocket, message, sessionScope, applicationScope)[:string]
 
@@ -51,10 +57,12 @@ returning a falsey value or throwing an exception will terminate the incoming co
 
 @param `applicationScope` - the Application Scope associated with the incoming connection
 
-returning a String object will send it back to the websocket client
+returning (optional) a String object will send it back to the websocket client as a reply.
 
 
 ### onError:
+
+This method is called when an error occurs, usually terminating the connection.
 
     onError(websocket, throwable, sessionSCope, applicationScope)
 
@@ -68,6 +76,8 @@ returning a String object will send it back to the websocket client
 
 
 ### onClose:
+
+This method is called when the connection is closed.
 
     onClose(websocket, closeReason, sessionSCope, applicationScope)
 
