@@ -82,15 +82,18 @@ returning a String object will send it back to the websocket client
 
 ### onChannelOpen:
 
+This method is called when a new channel is opened
+
     onChannelOpen(channel, connectionManager)
 
 @param `channel` - String - the channel name
 
 @param `connectionManager` - see [ConnectionManager API](ConnectionManager-API)
 
-This event handler is called when a new channel is opened
 
 ### onChannelClose:
+
+This method is called when a channel is closed
 
     onChannelClose(channel, connectionManager)
 
@@ -98,10 +101,11 @@ This event handler is called when a new channel is opened
 
 @param `connectionManager` - see [ConnectionManager API](ConnectionManager-API)
 
-This event handler is called when a channel is closed
 
 
 ### onSubscribe:
+
+This method is called when a websocket connection subscribes to a channel
 
     onSubscribe(channel, subscribers, websocket, connectionManager)
 
@@ -115,6 +119,8 @@ This event handler is called when a channel is closed
 
 
 ### onUnsubscribe:
+
+This method is called when a websocket connection unsubscribes from a channel.  If all of the users have unsubscribed then the channel is closed, and the onChannelClose event will fire.
 
     onUnsubscribe(channel, subscribers, websocket, connectionManager)
 
