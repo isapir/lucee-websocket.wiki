@@ -6,7 +6,7 @@ All of the methods are optional, meaning that you don't need to implement any me
 
 All of the methods are called with named arguments, meaning that using different names or order in the method signature will have no affect on the arguments.
 
-onHandshake:
+### onHandshake:
 
     onHandshake(endpointConfig, request, response, sessionScope, applicationScope)[:boolean]
 
@@ -20,19 +20,19 @@ onHandshake:
 
 @param `applicationScope` -
 
-onOpen:
+### onOpen:
 
     onOpen(websocket, endpointConfig, sessionScope, applicationScope)[:boolean]
 
-onMessage:
+### onMessage:
 
     onMessage(websocket, message, sessionScope, applicationScope)[:string]
 
-onError:
+### onError:
 
     onError(websocket, throwable, sessionSCope, applicationScope)
 
-onClose:
+### onClose:
 
     onClose(websocket, closeReason, sessionSCope, applicationScope)
 
