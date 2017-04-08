@@ -8,15 +8,15 @@ All of the methods are called with named arguments, meaning that using different
 
 onHandshake:
 
-    onHandshake()
+    onHandshake():[boolean]
 
 onOpen:
 
-    onOpen()
+    onOpen():[boolean]
 
 onMessage:
 
-    onMessage()
+    onMessage():[string]
 
 onError:
 
