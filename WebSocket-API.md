@@ -8,7 +8,11 @@ The WebSocket object is passed into many of the event handling methods as an arg
 
 ### getAsyncRemote()
 
+see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getAsyncRemote--
+
 ### getBasicRemote()
+
+see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getBasicRemote--### getConnectionManager()
 
 ### getConnectionManager()
 
