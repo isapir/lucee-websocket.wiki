@@ -6,4 +6,25 @@ All of the methods are optional, meaning that you don't need to implement any me
 
 All of the methods are called with named arguments, meaning that using different names or order in the method signature will have no affect on the arguments.
 
- 
+onHandshake:
+
+    onHandshake()
+
+onOpen:
+
+    onOpen()
+
+onMessage:
+
+    onMessage()
+
+onError:
+
+    onError()
+
+onClose:
+
+    onClose()
+
+    
+
