@@ -12,7 +12,7 @@ see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getAsyncRe
 
 ### getBasicRemote()
 
-see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getBasicRemote--### getConnectionManager()
+see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getBasicRemote--
 
 ### getConnectionManager()
 
@@ -32,21 +32,35 @@ see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getOpenSes
 
 ### getRequestURI()
 
+see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getRequestURI--
+
 ### getSessionScope()
 
 @returns the Session Scope that is associated with this connection
 
 ### getUserProperties()
 
+see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getUserProperties--
+
 ### isOpen()
+
+see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#isOpen--
 
 ### isSecure()
 
-### sendText(string message)
+see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#isSecure--
+
+### sendText(string message):boolean
+
+Sends the message to the WebSocket client. Returns true if the connection was still open, or false if it was closed.
 
 ### sendTextAsync(string message)
 
+Sends the message to the WebSocket client asynchronously. Returns true if the connection was still open, or false if it was closed.
+
 ### setMaxIdleTimeout(long milliseconds)
+
+see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#setMaxIdleTimeout-long-
 
 ### subscribe(string channel)
 
