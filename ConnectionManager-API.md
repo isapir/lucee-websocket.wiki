@@ -4,15 +4,15 @@ The ConnectionManager object keeps track of all of the open connections and chan
 
 Sends the `message` to all of the subscribers of the Channel `channel`.
 
-@param `channel` - string - the id of the Channel
+@param `channel` the id of the Channel
 
-@param `message` - string - the message to send
+@param `message` the message to send
 
-### getChannel(string id)
+### getChannel(string id):Channel
 
 @returns the [Channel](Channel-API) with the given id, or `null` if no such Channel exist
 
-### getChannels()
+### getChannels():Map<String, Int>
 
 @returns a [`java.util.Map`](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html) where the keys are Channel IDs and the values is the number of subscribers.
 
