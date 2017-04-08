@@ -6,6 +6,7 @@ All of the methods are optional, meaning that you don't need to implement any me
 
 All of the methods are called with named arguments, meaning that using different names or order in the method signature will have no affect on the arguments.
 
+
 ### onHandshake:
 
     onHandshake(endpointConfig, request, response, sessionScope, applicationScope)[:boolean]
@@ -20,7 +21,8 @@ All of the methods are called with named arguments, meaning that using different
 
 @param `applicationScope` - the Application Scope associated with the incoming connection
 
-throwing an exception or returning a false-y value will terminate the incoming connection
+returning a falsey value or throwing an exception will terminate the incoming connection
+
 
 ### onOpen:
 
@@ -34,7 +36,8 @@ throwing an exception or returning a false-y value will terminate the incoming c
 
 @param `applicationScope` - the Application Scope associated with the incoming connection
 
-throwing an exception or returning a false-y value will terminate the incoming connection
+returning a falsey value or throwing an exception will terminate the incoming connection
+
 
 ### onMessage:
 
@@ -47,6 +50,9 @@ throwing an exception or returning a false-y value will terminate the incoming c
 @param `sessionScope` - the Session Scope associated with the incoming connection
 
 @param `applicationScope` - the Application Scope associated with the incoming connection
+
+returning a String object will send it back to the websocket client
+
 
 ### onError:
 
