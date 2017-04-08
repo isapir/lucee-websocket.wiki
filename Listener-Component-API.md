@@ -24,9 +24,9 @@ All of the methods are called with named arguments, meaning that using different
 
     onOpen(websocket, endpointConfig, sessionScope, applicationScope)[:boolean]
 
-@param - `websocket` - see 
+@param - `websocket` - see [WebSocket API](WebSocket-API)
 
-@param `endpointConfig` - javax.websocket.EndpointConfig - see https://docs.oracle.com/javaee/7/api/javax/websocket/EndpointConfig.html
+@param `endpointConfig` - javax.websocket.EndpointConfig - see (https://docs.oracle.com/javaee/7/api/javax/websocket/EndpointConfig.html)
 
 ### onMessage:
 
