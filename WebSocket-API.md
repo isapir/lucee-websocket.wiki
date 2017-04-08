@@ -4,6 +4,8 @@ The WebSocket object is passed into many of the event handling methods as an arg
 
 ### getApplicationScope()
 
+@returns the Application Scope that is associated with this connection
+
 ### getAsyncRemote()
 
 ### getBasicRemote()
@@ -27,6 +29,8 @@ see [ConnectionManager API](ConnectionManager-API)
 ### getRequestURI()
 
 ### getSessionScope()
+
+@returns the Session Scope that is associated with this connection
 
 ### getUserProperties()
 
