@@ -1,6 +1,6 @@
 The WebSocket object is passed into many of the event handling methods as an argument named `websocket`.  It implements the [`javax.websocket.Session`](https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html) interface, and allows you to interact with the connection via the methods below.
 
-### getApplicationScope()
+### getApplicationScope():Application
 
 @returns the Application Scope that is associated with this connection
 
@@ -32,7 +32,7 @@ see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getOpenSes
 
 see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getRequestURI--
 
-### getSessionScope()
+### getSessionScope():Session
 
 @returns the Session Scope that is associated with this connection
 
@@ -52,7 +52,7 @@ see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#isSecure--
 
 Sends the message to the WebSocket client. Returns true if the connection was still open, or false if it was closed.
 
-### sendTextAsync(string message)
+### sendTextAsync(string message):boolean
 
 Sends the message to the WebSocket client asynchronously. Returns true if the connection was still open, or false if it was closed.
 
