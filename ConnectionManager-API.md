@@ -2,7 +2,9 @@ The ConnectionManager object keeps track of all of the open connections and chan
 
 ### broadcast(string channel, string message)
 
-### getChannel(string channel)
+### getChannel(string id)
+
+@returns `Channel` - the [Channel](Channel-API) with the given id, or `null` if no such Channel exist
 
 ### getChannels()
 
