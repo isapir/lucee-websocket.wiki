@@ -2,18 +2,33 @@ The ConnectionManager object keeps track of all of the open connections and chan
 
 ### broadcast(string channel, string message)
 
+Sends the `message` to all of the subscribers of the Channel `channel`.
+
+@param `channel` - string - the id of the Channel
+
+@param `message` - string - the message to send
+
 ### getChannel(string id)
 
-@returns `Channel` - the [Channel](Channel-API) with the given id, or `null` if no such Channel exist
+@returns the [Channel](Channel-API) with the given id, or `null` if no such Channel exist
 
 ### getChannels()
 
+@returns a [`java.util.Map`](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html) where the keys are Channel IDs and the values is the number of subscribers.
+
 ### log(string message)
+
+Logs the `message` to the `websocket` log with level INFO.
 
 ### subscribe(string channel, WebSocket connection)
 
+Subscribes the `connection` to the Channel identified by `channel`. The Channel is created if it does not exist.
+
 ### unsubscribe(string channel, WebSocket connection)
+
+Unsubscribes the `connection` from the Channel identified by `channel`. If the Channel is empty it will be closed.
 
 ### unsubscribeAll(WebSocket connection)
 
+Unsubscribes the `connection` from all of the Channles to which it is subscribed.
 
