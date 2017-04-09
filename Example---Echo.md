@@ -59,10 +59,10 @@ Below is a complete example page which you can save as `echo.cfm` (or whatever) 
     <cfset echo(js)>
 
     <p class="mt25m">Below is the JavaScript code that was used to set up the <code>wsecho</code> client:
-    <code class="code"><cfset echo(htmlCodeFormat(js))></code>
+    <code class="block"><cfset echo(htmlCodeFormat(js))></code>
 
     <style>
-      code, .code { background-color: #f0f0f0; }
-      .code { display: block; }
+      code   { background-color: #f0f0f0; }
+      .block { display: block; }
       .mt25m { margin-top: 2.5em; }
     </style>
