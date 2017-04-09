@@ -4,6 +4,11 @@ WebSockets are supported for about 94% of Web users at the time of this writing 
 
 You can check that the current browser supports WebSockets by testing `"WebSocket" in window`, which is akin to the cfscript statement `window.keyExists("WebSocket")`
 
+Armed with that information, you can let the user know if her browser does not support WebSockets:
+
+    if (!("WebSocket" in window))
+        alert("Sorry, but this Web browser does not support WebSockets. #dinosaur");
+
 ## The Simple Way to Create a WebSocket
 
 The idea is simple: create a new WebSocket object by passing the server endpoint, configure event handlers for the events that you want to... well... handle (i.e. `onopen`, `onmessage`, `onerror`, and `onclose`), and use its methods like `send()` to interact with the server:
