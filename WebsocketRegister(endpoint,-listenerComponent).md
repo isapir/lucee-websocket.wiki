@@ -1,0 +1,1 @@
+WebsocketRegister(endpoint, listenerComponent)
