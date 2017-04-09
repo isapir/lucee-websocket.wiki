@@ -7,7 +7,7 @@ First, create the [listener component](Listener-Component-API):
 
         function onMessage(websocket, message, sessionScope, applicationScope){
 
-            var message = "Echo from Lucee #Server.lucee.version# at #getTickCount()#: #arguments.message#";
+            var message = "Echo from Lucee #Server.lucee.version# [#arguments.message#] @ #getTickCount()#";
             return message;
         }
     }
