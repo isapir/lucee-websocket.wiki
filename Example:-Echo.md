@@ -19,7 +19,7 @@ Now all you have to do is register that listener with an endpoint, e.g.
     /** Application.cfc */
     component {
 
-        // ... more stuff goes here ...
+        this.name = "websocket_echo";
 
         function onApplicationStart(){
 
