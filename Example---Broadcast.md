@@ -54,7 +54,7 @@ This script has a simple HTML form, which when submitted broadcasts a message to
 
       if (!isEmpty(Form.message ?: "")){
 
-        msg = "Message from Server (#CGI.SCRIPT_NAME#): Form.message";
+        msg = "Message from Server (#CGI.SCRIPT_NAME#): " & Form.message;
 
         Application.objects.connMgrBroadcast
             .broadcast(Application.applicationName, msg);
