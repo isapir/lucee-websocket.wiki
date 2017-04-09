@@ -17,5 +17,9 @@ When you create a WebSocket on a page that was loaded with a secure protocol, i.
 Now that you have a WebSocket client, configure event handlers.  For the sake of simplicity, in this example I will just dump the Event argument to the JavaScript console via `console.log`, but in your application you should of course do something more useful with it, like inspect the event properties and update the UI.
 
     var log = function(evt){ console.log(evt); }
-    wsecho.onopen=log;  wsecho.onmessage=log;  wsecho.onerror=log;  wsecho.onclose=log;
+    wsecho.onopen    = log;
+    wsecho.onmessage = log;
+    wsecho.onerror   = log;
+    wsecho.onclose   = log;
+
 
