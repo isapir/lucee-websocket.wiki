@@ -19,18 +19,16 @@ Now all you have to do is register that listener with an endpoint, e.g.
     <cfscript>
       endpoint = "/ws/echo";
       listener = new EchoListener();
-
       WebsocketRegister(endpoint, listener);
     </cfscript>
 
-Below is a complete example page which you can save as `index.cfm` and test out with the EchoListener.cfc above:
+Below is a complete example page which you can save as `index.cfm` and test out with the EchoListener.cfc above.  Please note that the only required parts are above this paragraph, and the rest is mostly JavaScript and some basic HTML.
 
     <h1>WebSocket Echo Example</h1>
 
     <cfscript>
       endpoint = "/ws/echo";
       listener = new EchoListener();
-
       WebsocketRegister(endpoint, listener);
     </cfscript>
 
