@@ -73,4 +73,4 @@ Unsubscribes the WebSocket connection from the given channel.
 Unsubscribes the WebSocket connection from all channels.
 
 
-# TODO: add close() and close(reason)
+# TODO: add close([reason]) and getPathParameters()
