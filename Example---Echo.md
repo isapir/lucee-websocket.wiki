@@ -24,7 +24,7 @@ Now all you have to do is register that listener with an endpoint, e.g.
 
 Below is a complete example page which you can save as `echo.cfm` (or whatever) and test out with the EchoListener.cfc above.  Please note that the only required parts are above this paragraph, and the rest is mostly JavaScript and some basic HTML.
 
-    /** echo.cfm */
+    <!--- echo.cfm !--->
     <h1>WebSocket Echo Example</h1>
 
     <cfscript>
