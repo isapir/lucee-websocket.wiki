@@ -45,8 +45,11 @@ So given the endpoint `/ws/chat/{channel}`, for example, any user that connects 
 
 Then using the ConnectionManager's `broadcast()` method, you can send a message to everyone in the `singles` channel:
 
-    // assuming that Application.connManagerChat is the ConnectionManager for endpoint `/ws/chat/{channel}`
+    // assuming that Application.connManagerChat is the ConnectionManager 
+    // for endpoint `/ws/chat/{channel}`
     Application.connManagerChat.broadcast("singles", "Com'on people, mingle!");
+
+
 
 So if your `EchoListener` component implements the `onMessage()` method, it will be called each time a new message arrives at the registered `endpoint`.
 
