@@ -11,7 +11,7 @@ Armed with that information, you can let the user know if her browser does not s
 
 ## The Simple Way to Create a WebSocket
 
-The idea is simple: create a new WebSocket object by passing the server endpoint, configure event handlers for the events that you want to... well... handle (i.e. `onopen`, `onmessage`, `onerror`, and `onclose`), and use its methods like `send()` to interact with the server:
+The idea is simple: create a new WebSocket object by passing the server endpoint, configure event handlers for the events that you want to... well... handle (i.e. `onopen`, `onmessage`, `onerror`, and `onclose`), and use its methods like `send(message)` to interact with the server:
 
     var wsecho = new WebSocket("ws://localhost:8080/ws/echo");
 
@@ -37,4 +37,13 @@ Now that you have a WebSocket client, configure event handlers.  For the sake of
     wsecho.onerror   = log;
     wsecho.onclose   = log;
 
+## Using the WebSocket Object
 
+Using the WebSocket object is very straightforward.  You can call its methods like `send(message)` or `close()`, or inspect its properties like `readyState`.  For example:
+
+    if (wsecho.readState == WebSocket.OPEN)
+        wsecho.send("Hello Lucee!");
+
+## More Information
+
+* [WebSockets API at the Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
