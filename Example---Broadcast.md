@@ -107,7 +107,7 @@
         Application.objects.connMgrBroadcast
             .broadcast(Application.applicationName, msg);
 
-        echo("<p>Broadcasted message");
+        echo("<p>Broadcasted message from Server");
       }
     }
     </cfscript>
