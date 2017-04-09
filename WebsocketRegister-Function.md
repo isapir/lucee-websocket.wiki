@@ -32,12 +32,11 @@ So if your `EchoListener` component implements the `onMessage()` method, it will
     /** EchoListener.cfc */
     function onMessage(websocket, message, sessionScope, applicationScope){
 
-        var appName = arguments.applicationScope.applicationName;
-        var message = "Echo from Lucee #Server.lucee.version# in #appName#: #arguments.message#";
+        var message = "Echo from Lucee #Server.lucee.version# at #getTickCount()#: #arguments.message#";
 
         /* you can send messages via the websocket argument, e.g.
              arguments.websocket.sendText(message);
-        // but an easier way is to simply return a String value which will be sent for you by the extension //*/
+        // but an easier way to send back a reply is to simply return a String value //*/
 
         return message;
     }
