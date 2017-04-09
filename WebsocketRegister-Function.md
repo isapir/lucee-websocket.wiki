@@ -51,4 +51,4 @@ Then using the ConnectionManager's `broadcast()` method, you can send a message 
 
 ## See Also
 
-* [Example Echo](Example:-Echo)
+* [Example: Echo](Example---Echo)
