@@ -64,7 +64,6 @@ Below is a complete example page which you can save as `echo.cfm` (or whatever) 
     <p class="mt2m">Below is the JavaScript code that was used to set up the <code>wsecho</code> client:
     <code class="block"><cfset echo(htmlCodeFormat(js))></code>
 
-
     <p class="mt2m">Open Developer Tools and send a test message using the <code>wsecho</code>
       object, e.g.
     <p>
@@ -72,9 +71,8 @@ Below is a complete example page which you can save as `echo.cfm` (or whatever) 
     wsecho.send("Hello Lucee WebSockets at " + (new Date()).getTime());
     </code>
 
-
     <style>
-        code   { background-color: #f0f0f0; white-space: pre-wrap; }
+      code   { background-color: #f0f0f0; white-space: pre-wrap; }
       .block { display: block; }
       .mt2m { margin-top: 2em; }
     </style>
