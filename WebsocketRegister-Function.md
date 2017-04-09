@@ -49,3 +49,6 @@ Then using the ConnectionManager's `broadcast()` method, you can send a message 
     // for endpoint `/ws/chat/{channel}`
     Application.connManagerChat.broadcast("singles", "Com'on people, mingle!");
 
+## See Also
+
+* [Example: Echo](Example:-Echo)
