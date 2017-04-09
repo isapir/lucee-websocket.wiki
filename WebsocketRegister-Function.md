@@ -49,18 +49,3 @@ Then using the ConnectionManager's `broadcast()` method, you can send a message 
     // for endpoint `/ws/chat/{channel}`
     Application.connManagerChat.broadcast("singles", "Com'on people, mingle!");
 
-
-
-So if your `EchoListener` component implements the `onMessage()` method, it will be called each time a new message arrives at the registered `endpoint`.
-
-    /** EchoListener.cfc */
-    function onMessage(websocket, message, sessionScope, applicationScope){
-
-        var message = "Echo from Lucee #Server.lucee.version# at #getTickCount()#: #arguments.message#";
-
-        /* you can send messages via the websocket argument, e.g.
-             arguments.websocket.sendText(message);
-        // but an easier way to send back a reply is to simply return a String value //*/
-
-        return message;
-    }
