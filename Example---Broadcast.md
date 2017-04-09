@@ -1,6 +1,7 @@
 This example shows how to broadcast messages to multiple connections.  It consists of 4 files.
 
-BroadcastListener.cfc - This is the main file in the example.  It implements two methods of the [Listener Component API](Listener-Component-API): `onOpen()` where the incoming connection subscribes to the channel named `#Application.applicationName#`, and `onMessage()` where a reference to the [ConnectionManager](ConnectionManager-API) is retrieved and its broadcast() message is called to send the message to all of the subscribers.
+### BroadcastListener.cfc
+This is the main file in the example.  It implements two methods of the [Listener Component API](Listener-Component-API): `onOpen()` where the incoming connection subscribes to the channel named `#Application.applicationName#`, and `onMessage()` where a reference to the [ConnectionManager](ConnectionManager-API) is retrieved and its broadcast() message is called to send the message to all of the subscribers.
 
     /** BroadcastListener.cfc */
     component {
@@ -22,8 +23,8 @@ BroadcastListener.cfc - This is the main file in the example.  It implements two
       }
     }
 
-
-Application.cfc - Where the BroadcastListener is registered to the endpoint, and a reference to the ConnectionManager is stored in `Application.objects.connMgrBroadcast` for future use in CFML scripts.
+### Application.cfc 
+Where the BroadcastListener is registered to the endpoint, and a reference to the ConnectionManager is stored in `Application.objects.connMgrBroadcast` for future use in CFML scripts.
 
     /** Application.cfc */
     component {
@@ -37,7 +38,8 @@ Application.cfc - Where the BroadcastListener is registered to the endpoint, and
       }
     }
 
--
+
+### index.cfm
 
     <!--- index.cfm !--->
     <h1>WebSocket Broadcast Example</h1>
@@ -96,10 +98,8 @@ Application.cfc - Where the BroadcastListener is registered to the endpoint, and
       .mt2m { margin-top: 2em; }
     </style>
 
--
 
-
-
+### broadcast.cfm
 
     <!--- broadcast.cfm !--->
     <cfscript>
