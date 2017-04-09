@@ -44,6 +44,8 @@ Using the WebSocket object is very straightforward.  You can call its methods li
     if (wsecho.readState == WebSocket.OPEN)
         wsecho.send("Hello Lucee!");
 
+Keep in mind that navigating out of the page, including reloading the page, will destroy the JavaScript environment including the WebSocket object that you created.
+
 ## More Information
 
 * [WebSockets API at the Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
