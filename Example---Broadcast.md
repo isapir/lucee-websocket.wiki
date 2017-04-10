@@ -7,26 +7,27 @@ This is the main file in the example.  It implements two methods of the [Listene
 
 `onMessage()` -  where a reference to the [ConnectionManager](ConnectionManager-API) is retrieved and its broadcast() message is called to send the message to all of the subscribers.
 
+```javascript
+/** BroadcastListener.cfc */
+component {
 
-    /** BroadcastListener.cfc */
-    component {
+    this.channel = Application.applicationName;
 
-      this.channel = Application.applicationName;
-
-      function onOpen(websocket, endpointConfig, sessionScope, applicationScope){
+    function onOpen(websocket, endpointConfig, sessionScope, applicationScope){
 
         // subscribe the incoming connection to the channel
         arguments.websocket.subscribe(this.channel);
-      }
+    }
 
-      function onMessage(websocket, message, sessionScope, applicationScope){
+    function onMessage(websocket, message, sessionScope, applicationScope){
 
         var connMgr = arguments.websocket.getConnectionManager();
         var message = "Message from Client (#arguments.websocket.getId()#): [#arguments.message#]";
         // broadcast the message to all subscribers of the channel
         connMgr.broadcast(this.channel, message);
-      }
     }
+}
+```
 
 ### Application.cfc 
 Where the BroadcastListener is registered to the endpoint, and a reference to the ConnectionManager is stored in `Application.objects.connMgrBroadcast` for future use in CFML scripts.
