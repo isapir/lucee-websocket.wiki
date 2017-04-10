@@ -2,15 +2,17 @@ This example is a simple Echo server, which accepts messages from client connect
 
 First, create the [listener component](Listener-Component-API):
 
-    /** EchoListener.cfc */
-    component {
+```javascript
+/** EchoListener.cfc */
+component {
 
-        function onMessage(websocket, message, sessionScope, applicationScope){
+    function onMessage(websocket, message, sessionScope, applicationScope){
 
-            var message = "Echo from Lucee #Server.lucee.version# [#arguments.message#] @ #getTickCount()#";
-            return message;
-        }
+        var message = "Echo from Lucee #Server.lucee.version# [#arguments.message#] @ #getTickCount()#";
+        return message;
     }
+}
+```
 
 Note that inside onMessage() you can send messages via the websocket argument, e.g.  `arguments.websocket.sendText(message)` but, for convenience, simply returning a String value will send that message on your behalf.
 
