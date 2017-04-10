@@ -32,18 +32,19 @@ component {
 ### Application.cfc 
 Where the BroadcastListener is registered to the endpoint, and a reference to the ConnectionManager is stored in `Application.objects.connMgrBroadcast` for future use in CFML scripts.
 
-    /** Application.cfc */
-    component {
+```javascript
+/** Application.cfc */
+component {
 
-      this.name = "websocket_broadcast";
+    this.name = "websocket_broadcast";
 
-      function onApplicationStart(){
+    function onApplicationStart(){
 
         Application.objects.connMgrBroadcast =
             WebsocketRegister("/ws/broadcast", new BroadcastListener());
-      }
     }
-
+}
+```
 
 ### broadcast.cfm
 
