@@ -50,11 +50,12 @@ component {
 
 This script has a simple HTML form, which when submitted broadcasts a message to all of the subscribers via the ConnectionManager that was set to `Application.objects.connMgrBroadcast` in `Application.cfc`
 
-    <!--- broadcast.cfm !--->
-    <cfscript>
-    if (CGI.REQUEST_METHOD == "POST"){
+```html
+<!-- broadcast.cfm !-->
+<cfscript>
+if (CGI.REQUEST_METHOD == "POST"){
 
-      if (!isEmpty(Form.message ?: "")){
+    if (!isEmpty(Form.message ?: "")){
 
         msg = "Message from Server (#CGI.SCRIPT_NAME#): " & Form.message;
 
@@ -62,18 +63,17 @@ This script has a simple HTML form, which when submitted broadcasts a message to
             .broadcast(Application.applicationName, msg);
 
         echo("<p>Broadcasted message from Server");
-      }
     }
-    </cfscript>
+}
+</cfscript>
 
-    <h1>Use the following Form to Broadcast a Message</h1>
-    <form method="POST">
-      <div>Message from Server:</div>
-      <div><textarea name="message" rows="6" cols="80"></textarea></div>
-      <div><button type="submit" style="padding: 1em;">Broadcast Message</button></div>
-    </form>
-
-
+<h1>Use the following Form to Broadcast a Message</h1>
+<form method="POST">
+    <div>Message from Server:</div>
+    <div><textarea name="message" rows="6" cols="80"></textarea></div>
+    <div><button type="submit" style="padding: 1em;">Broadcast Message</button></div>
+</form>
+```
 
 ### index.cfm
 
