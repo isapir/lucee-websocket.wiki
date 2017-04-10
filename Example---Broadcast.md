@@ -22,7 +22,9 @@ component {
     function onMessage(websocket, message, sessionScope, applicationScope){
 
         var connMgr = arguments.websocket.getConnectionManager();
-        var message = "Message from Client (#arguments.websocket.getId()#): [#arguments.message#]";
+        var message = "Message from Client (#arguments.websocket.getId()#):" 
+                          & " [#arguments.message#]";
+
         // broadcast the message to all subscribers of the channel
         connMgr.broadcast(this.channel, message);
     }
@@ -79,31 +81,32 @@ if (CGI.REQUEST_METHOD == "POST"){
 
 This script sets up the JavaScript client.  There is nothing special or specific to the extension in the script.
 
-    <!--- index.cfm !--->
-    <h1>WebSocket Broadcast Example</h1>
+```html
+<!-- index.cfm !-->
+<h1>WebSocket Broadcast Example</h1>
 
-    <cfscript>
-      endpoint = "/ws/broadcast";
+<cfscript>
+    endpoint = "/ws/broadcast";
 
-      /** the following was set up in onApplicationStart()
-        Application.objects.connMgrBroadcast =
-            WebsocketRegister("/ws/broadcast", new BroadcastListener());   //*/
-    </cfscript>
+    /** the following was set up in onApplicationStart()
+    Application.objects.connMgrBroadcast =
+        WebsocketRegister("/ws/broadcast", new BroadcastListener()); //*/
+</cfscript>
 
-    <p class="mt2m">Sever side code:
-    <p>
-    <code class="block"><cfset echo(htmlCodeFormat('
-      <cfscript>
-        endpoint = "/ws/broadcast";
+<p class="mt2m">Sever side code:
+<p>
+<code class="block"><cfset echo(htmlCodeFormat('
+<cfscript>
+    endpoint = "/ws/broadcast";
 
-        /** the following was set up in onApplicationStart()
-          Application.objects.connMgrBroadcast =
-              WebsocketRegister("/ws/broadcast", new BroadcastListener());   //*/
-      </cfscript>
-    '))></code>
+    /** the following was set up in onApplicationStart()
+    Application.objects.connMgrBroadcast =
+        WebsocketRegister("/ws/broadcast", new BroadcastListener()); //*/
+</cfscript>
+'))></code>
 
-    <cfsavecontent variable="js">
-      <script type="text/javascript">
+<cfsavecontent variable="js">
+    <script type="text/javascript">
         var endpoint = "<cfset echo(endpoint)>";
         var protocol = (document.location.protocol == "https:") ? "wss://" : "ws://";
         var url = protocol + document.location.host + endpoint;
@@ -115,24 +118,24 @@ This script sets up the JavaScript client.  There is nothing special or specific
         wsbroadcast.onmessage = log;
         wsbroadcast.onerror   = log;
         wsbroadcast.onclose   = log;
-      </script>
-    </cfsavecontent>
+    </script>
+</cfsavecontent>
 
-    <cfset echo(js)>
+<cfset echo(js)>
 
-    <p class="mt2m">Below is the JavaScript code that was used to set up the <code>wsbroadcast</code> client:
-    <code class="block"><cfset echo(htmlCodeFormat(js))></code>
+<p class="mt2m">Below is the JavaScript code that was used to set up the <code>wsbroadcast</code> client:
+<code class="block"><cfset echo(htmlCodeFormat(js))></code>
 
-    <p class="mt2m">Open Developer Tools and send a test message using the <code>wsbroadcast</code>
-      object, e.g.
-    <p>
-    <code class="block">
-    wsbroadcast.send("Hello Lucee WebSockets at " + (new Date()).getTime());
-    </code>
+<p class="mt2m">Open Developer Tools and send a test message using the <code>wsbroadcast</code>
+  object, e.g.
+<p>
+<code class="block">
+wsbroadcast.send("Hello Lucee WebSockets at " + (new Date()).getTime());
+</code>
 
-    <style>
-      code   { background-color: #f0f0f0; white-space: pre-wrap; }
-      .block { display: block; }
-      .mt2m { margin-top: 2em; }
-    </style>
-
+<style>
+    code   { background-color: #f0f0f0; white-space: pre-wrap; }
+    .block { display: block; }
+    .mt2m { margin-top: 2em; }
+</style>
+```
