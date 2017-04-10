@@ -33,35 +33,35 @@ Below is a complete example page which you can save as `index.cfm` (or whatever)
 <h1>WebSocket Echo Example</h1>
 
 <cfscript>
-  endpoint = "/ws/echo";
-  listener = new EchoListener();
-  WebsocketRegister(endpoint, listener);
+    endpoint = "/ws/echo";
+    listener = new EchoListener();
+    WebsocketRegister(endpoint, listener);
 </cfscript>
 
 <p class="mt2m">Sever side code:
 <p>
 <code class="block"><cfset echo(htmlCodeFormat('
-  <cfscript>
-    endpoint = "/ws/echo";
-    listener = new EchoListener();
-    WebsocketRegister(endpoint, listener);
-  </cfscript>
+    <cfscript>
+        endpoint = "/ws/echo";
+        listener = new EchoListener();
+        WebsocketRegister(endpoint, listener);
+    </cfscript>
 '))></code>
 
 <cfsavecontent variable="js">
-  <script type="text/javascript">
-    var endpoint = "<cfset echo(endpoint)>";
-    var protocol = (document.location.protocol == "https:") ? "wss://" : "ws://";
-    var url = protocol + document.location.host + endpoint;
+    <script type="text/javascript">
+        var endpoint = "<cfset echo(endpoint)>";
+        var protocol = (document.location.protocol == "https:") ? "wss://" : "ws://";
+        var url = protocol + document.location.host + endpoint;
 
-    var wsecho = new WebSocket(url);
+        var wsecho = new WebSocket(url);
 
-    var log = function(evt){ console.log(evt); }
-    wsecho.onopen    = log;
-    wsecho.onmessage = log;
-    wsecho.onerror   = log;
-    wsecho.onclose   = log;
-  </script>
+        var log = function(evt){ console.log(evt); }
+        wsecho.onopen    = log;
+        wsecho.onmessage = log;
+        wsecho.onerror   = log;
+        wsecho.onclose   = log;
+    </script>
 </cfsavecontent>
 
 <cfset echo(js)>
@@ -77,8 +77,8 @@ wsecho.send("Hello Lucee WebSockets at " + (new Date()).getTime());
 </code>
 
 <style>
-  code   { background-color: #f0f0f0; white-space: pre-wrap; }
-  .block { display: block; }
-  .mt2m { margin-top: 2em; }
+    code   { background-color: #f0f0f0; white-space: pre-wrap; }
+    .block { display: block; }
+    .mt2m { margin-top: 2em; }
 </style>
 ```
