@@ -6,7 +6,7 @@ It takes two arguments:
 
 @param endpoint - a String that specifies the URI for incoming connections
 
-@param listener - a Component that utilizes the [WebSocket API](WebSocket-API)
+@param listener - a Component that utilizes the [Listener Component API](Listener-Component-API)
 
 And returns: 
 
