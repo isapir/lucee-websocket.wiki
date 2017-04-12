@@ -1,6 +1,6 @@
 The WebSocket API is Event-Driven, meaning that you implement in your code event handlers, which are called when the corresponding events are triggered.
 
-You do that by creating a [Listener Component API](Listener-Component-API) which implements any of the event handlers, and then you register that Listener Component with the WebSocket endpoint by using the WebsocketRegister() function.
+You do that by creating a [Listener Component API](Listener-Component-API) which implements any of the event handlers, and then you register that Listener Component with the WebSocket endpoint by using the [WebsocketRegister()](WebsocketRegister-Function) function.
 
 Many of the event handlers receive a [WebSocket](WebSocket-API) object as an argument, which allows you to interact with the remote connection on a low level, or retrieve information or references to other useful objects.
 
