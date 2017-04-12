@@ -1,5 +1,13 @@
 The WebSocket object is passed into many of the event handling methods as an argument named `websocket`.  It implements the [`javax.websocket.Session`](https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html) interface, and allows you to interact with the connection via the methods below.
 
+### close([code][, description])
+
+Closes the connection and optionally returns the numeric code and text description
+
+@param code - integer as per http://docs.oracle.com/javaee/7/api/javax/websocket/CloseReason.CloseCodes.html
+
+@param description - string describing the reason for closing the connection
+
 ### getApplicationScope():Application
 
 @returns the Application Scope that is associated with this connection
@@ -11,6 +19,10 @@ see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getAsyncRe
 ### getBasicRemote()
 
 see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getBasicRemote--
+
+### getChannels()
+
+@returns an Array with the names of the channels to which this connection is subscribed
 
 ### getConnectionManager()
 
@@ -28,6 +40,18 @@ see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getMaxIdle
 
 see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getOpenSessions--
 
+### getPathParameters()
+
+@returns a struct with the path parameters that were used in placeholders. For example, if
+the endpoint is `/ws/chat/{channel}` and the client connects to `/ws/chat/developers`, then 
+the struct will have the key `channel` with the value `developers`.
+
+see http://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getPathParameters--
+
+### getQueryString()
+
+see http://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getQueryString--
+
 ### getRequestURI()
 
 see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getRequestURI--
@@ -39,6 +63,10 @@ see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getRequest
 ### getUserProperties()
 
 see https://docs.oracle.com/javaee/7/api/javax/websocket/Session.html#getUserProperties--
+
+### getWebsocketSession()
+
+@returns the actual javax.websocket.Session object
 
 ### isOpen()
 
@@ -73,4 +101,3 @@ Unsubscribes the WebSocket connection from the given channel.
 Unsubscribes the WebSocket connection from all channels.
 
 
-# TODO: add close([reason]) and getPathParameters()
