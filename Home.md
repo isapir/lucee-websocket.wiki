@@ -1,17 +1,19 @@
 Welcome to the lucee-websocket wiki!
 
-* [Listener Component API](Listener-Component-API)
+The WebSocket API is Event-Driven, meaning that you implement in your code event handlers, which are called when the corresponding events are triggered.
 
-* [WebSocket API](WebSocket-API)
+You do that by creating a [Listener Component API](Listener-Component-API) which implements any of the event handlers, and then you register that Listener Component with the WebSocket endpoint by using the WebsocketRegister() function.
 
-* [ConnectionManager API](ConnectionManager-API)
+Many of the event handlers receive a [WebSocket](WebSocket-API) object as an argument, which allows you to interact with the remote connection on a low level, or retrieve information or references to other useful objects.
 
-If you are new to WebSockets, or are unfamiliar with the JavaScript WebSocket Client API, check out
+One of those useful objects is the [ConnectionManager](ConnectionManager-API), which keeps track of the active connections, and lets you broadcast messages to different channels.
 
-* [JavaScript WebSocket 101](JavaScript-WebSocket-101)
-
-Check out the examples:
+## Check out the examples:
 
 * [Echo Example](Example---Echo)
 
 * [Broadcast Example](Example---Broadcast)
+
+## JavaScript WebSocket Client
+
+* [JavaScript WebSocket 101](JavaScript-WebSocket-101)
