@@ -10,6 +10,11 @@ Another thing to keep in mind is that many events may fire simultaneously, so it
 
 ```
 onOpen(websocket, endpointConfig, sessionScope, applicationScope){ 
-    dump(var: arguments, format: "html", output: getTempDirectory() & "/onOpen-#getTickCount('nano')#.html");
+
+    dump(
+         var   : arguments
+        ,format: "html"
+        ,output: getTempDirectory() & "/onOpen-#getTickCount('nano')#.html"
+    );
 }
 ```
