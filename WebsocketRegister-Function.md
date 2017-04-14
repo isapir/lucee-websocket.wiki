@@ -35,7 +35,7 @@ For example, you can specify the endpoint to be `/ws/user/{userid}`, and then a 
 
 One of the interesting things you can do is to subscribe the incoming websocket connection to a channel with that name, which will allow you to easily send messages to that user via the ConnectionManager's broadcast() method.  
 
-You can retrieve the Path Parameters in your code via WebSocket's getPathParameters() method.
+You can retrieve the Path Parameters in your code via WebSocket's [getPathParameters()](WebSocket-API#getpathparameters) method.
 
 Keep in mind that even though this is one user, she might have several WebSocket connections opened, if for example she has multiple browser tabs opened to the site and each tab has opened a WebSocket connection.
 
