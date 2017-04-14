@@ -27,19 +27,21 @@ You only need to call WebsocketRegister() once, so one good place to put it is i
 
 At this point your listener object will receive events to the methods that it implements as per the [Listener Component API](Listener-Component-API).
 
-## Endpoint Place Holders
+## Endpoint Path Parameteres
 
-Endpoints can specify placeholder templates, which will be resolved at runtime according to the URI that the client used.  The placeholder is specified using the brace symbols, `{` and `}`.
+Endpoints can specify path parameters, or placeholder templates, which will be resolved at runtime according to the URI that the client used.  The placeholder is specified using the brace symbols, `{` and `}`.
 
 For example, you can specify the endpoint to be `/ws/user/{userid}`, and then a connection to `/ws/user/isapir` will be accepted and the path param `userid` will be resolved to `isapir`, while a connection to `/ws/user/micstriit` will be accepted and the path param `userid` will be resolved to `micstriit`.
 
 One of the interesting things you can do is to subscribe the incoming websocket connection to a channel with that name, which will allow you to easily send messages to that user via the ConnectionManager's broadcast() method.  
 
+You can retrieve the Path Parameters in your code via WebSocket's getPathParameters() method.
+
 Keep in mind that even though this is one user, she might have several WebSocket connections opened, if for example she has multiple browser tabs opened to the site and each tab has opened a WebSocket connection.
 
-## Endpoint Place Holder `channel`
+## Endpoint Path Parameters `channel`
 
-There is a special endpoint place holder named `channel`.  What's special about it, is that when you use it, every connection that is opened is automatically subscribed to the channel specified in the path.
+There is a special endpoint placeholder named `channel`.  What's special about it, is that when you use it, every connection that is opened is automatically subscribed to the channel specified in the path.
 
 So given the endpoint `/ws/chat/{channel}`, for example, any user that connects to the endpoint `/ws/chat/developers` will be automatically subscribed to the channel `developers`, while any user that connects to the endpoint `/ws/chat/singles` will be automatically subscribed to the channel `singles`.
 
