@@ -1,4 +1,4 @@
-This example is a simple Echo server, which accepts messages from client connections, and returns them with some arbitrary prefix.
+This example is a simple Echo server, which accepts messages from client connections, and returns them with some arbitrary message.
 
 First, create the [listener component](Listener-Component-API) and implement the `onMessage()` event handler:
 
@@ -8,7 +8,8 @@ component {
 
     function onMessage(websocket, message, sessionScope, applicationScope){
 
-        var message = "Echo from Lucee #Server.lucee.version# [#arguments.message#] @ #getTickCount()#";
+        var message = "Echo from Lucee #Server.lucee.version# [#arguments.message#]";
+        message &= " received from #arguments.sessionScope.cfid# @ #getTickCount()#";
         return message;
     }
 }
