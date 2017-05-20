@@ -10,7 +10,7 @@ The easiest way to install the extension is from the Lucee Admin.  Navigate to t
 
 ## Next Steps
 
-1. Write a Listener Component and implement the methods for the events that you wish to handle.
+1. Write a [Listener Component](Listener-Component-API) and implement the methods for the events that you wish to handle.
 2. Create an instance of the Listener Component 
 3. Register the Listener Component instance with an `endpoint` by calling the WebsocketRegister() function.
 4. Connect with a WebSocket Client to the registered `endpoint`.
