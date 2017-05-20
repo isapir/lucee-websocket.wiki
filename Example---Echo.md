@@ -1,6 +1,6 @@
 This example is a simple Echo server, which accepts messages from client connections, and returns them with some arbitrary prefix.
 
-First, create the [listener component](Listener-Component-API):
+First, create the [listener component](Listener-Component-API) and implement the `onMessage()` event handler:
 
 ```javascript
 /** EchoListener.cfc */
