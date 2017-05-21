@@ -6,7 +6,9 @@ Many of the event handlers receive a [WebSocket](WebSocket-API) object as an arg
 
 One of those useful objects is the [ConnectionManager](ConnectionManager-API), which keeps track of the active connections, and lets you broadcast messages to different channels.
 
-## Check out the examples:
+## See also:
+
+* [Getting Started](Getting-Started)
 
 * [Echo Example](Example---Echo)
 
