@@ -8,9 +8,9 @@ component {
 
     function onMessage(websocket, message, sessionScope, applicationScope){
 
-        var message = "Echo from Lucee #Server.lucee.version# [#arguments.message#]";
-        message &= " received from #arguments.sessionScope.cfid# @ #getTickCount()#";
-        return message;
+        var reply = "Echo from Lucee #Server.lucee.version# [#arguments.message#]";
+        reply &= " received from #arguments.sessionScope.cfid# @ #getTickCount()#";
+        return reply;
     }
 }
 ```
