@@ -106,7 +106,7 @@ This is a simple page that creates a JavaScript WebSocket client and connects to
 
     if (isEmpty(Session.username ?: "")){
 
-        echo("<p>Session.username is not defined. Please set a username using the URL parameter username, e.g. ?username=Lucy");
+        echo("<p>Session.username is not defined. Set it using the URL parameter username, e.g. ?username=Lucy");
         abort;
     }
 
