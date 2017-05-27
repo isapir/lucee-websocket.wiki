@@ -1,5 +1,7 @@
 This example shows how to set up a Chat Server using the websocket extension.  It consists of 3 files. 
 
+In this example we use the path-placeholder `{channel}` in the endpoint (`/ws/chat/{channel}`), which automatically subscribes every incoming connection to the `channel` specified by the URL's path parameter, e.g. a connection to `/ws/chat/support` will be subscribed to the channel `support`.
+
 ### ChatListener.cfc
 
 The main file  in this example is `ChatListener.cfc` which implements the [Listener Component API](Listener-Component-API):
@@ -73,7 +75,7 @@ component {
 
 ### Application.cfc 
 
-As before, we use Application.cfc's onApplicationStart() to register the websocket endpoint, `/ws/chat/{channel}`, with an instance of `ChatListener.cfc`
+As before, we use Application.cfc's onApplicationStart() to register the websocket endpoint, `/ws/chat/{channel}`, with an instance of `ChatListener.cfc`.
 
 ```javascript
 component {
@@ -87,3 +89,44 @@ component {
 }
 ```
 
+### index.cfm
+
+This is a simple page that creates a JavaScript WebSocket client and connects to the server:
+
+```cfml
+<cfscript>
+
+    /** ensure that we have Session.username and an optional channel */
+
+    if (!isNull(URL.username))
+        Session.username = URL.username;
+
+    if (isEmpty(Session.username ?: "")){
+
+        echo("<p>Session.username is not defined. Please set a username using the URL parameter username, e.g. ?username=Lucy");
+        abort;
+    }
+
+    param name="channel" default="default";
+</cfscript>
+
+<!-- JavaScript follows !-->
+<script>
+    var channel  = "<cfset echo(channel)>";
+    var endpoint = "/ws/chat/" + channel;
+    var protocol = (document.location.protocol == "https:") ? "wss://" : "ws://";
+    var url      = protocol + document.location.host + endpoint;
+
+    var wschat   = new WebSocket(url);
+
+    var log = function(evt){
+        console.log(evt.data ? JSON.parse(evt.data) : evt);
+    };
+    wschat.onopen    = log;
+    wschat.onmessage = log;
+    wschat.onerror   = log;
+    wschat.onclose   = log;
+
+    document.write("<p>WebSocket [wschat] connected to " + url);
+</script>
+```
