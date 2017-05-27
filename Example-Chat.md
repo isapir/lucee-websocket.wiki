@@ -69,7 +69,7 @@ component {
 
         var chanId  = arguments.websocket.getPathParameters().channel;
         var connMgr = arguments.websocket.getConnectionManager();
-
+        arguments.data.channel   = chanId;
         arguments.data.timestamp = getTickCount();
 
         connMgr.broadcast(chanId, serializeJson(arguments.data));
