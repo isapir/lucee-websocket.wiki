@@ -1,6 +1,6 @@
 This example shows how to set up a Chat Server using the websocket extension.  It consists of 3 files. 
 
-In this example we use the path-placeholder `{channel}` in the endpoint (`/ws/chat/{channel}`), which automatically subscribes every incoming connection to the `channel` specified by the URL's path parameter, e.g. a connection to `/ws/chat/support` will be subscribed to the channel `support`.
+In this example we use the path-parameter `{channel}` in the endpoint (`/ws/chat/{channel}`), which automatically subscribes every incoming connection to the `channel` specified by the URL's path parameter, e.g. a connection to `/ws/chat/support` will be subscribed to the channel `support`.
 
 ### ChatListener.cfc
 
