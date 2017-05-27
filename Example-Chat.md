@@ -11,7 +11,7 @@ component {
 	function onOpen(websocket, endpointConfig, sessionScope, applicationScope){
 
 		if (isEmpty(arguments.sessionScope.username ?: ""))
-			return false;		// returing false will reject the connection
+			return false;	// returning false will reject the connection
 
 		this.notifyChannel(
 			 arguments.websocket
@@ -64,5 +64,6 @@ component {
 
 		connMgr.broadcast(chanId, serializeJson(arguments.data));
 	}
-}```
+}
+```
 
