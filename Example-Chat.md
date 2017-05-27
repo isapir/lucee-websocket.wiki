@@ -95,8 +95,7 @@ This is a simple page that creates a JavaScript WebSocket client and connects to
 
 ```cfml
 <cfscript>
-
-    /** ensure that we have Session.username and an optional channel */
+    /** ensure that we have Session.username and set a default channel */
 
     if (!isNull(URL.username))
         Session.username = URL.username;
