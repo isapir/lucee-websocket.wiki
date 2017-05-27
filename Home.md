@@ -14,6 +14,8 @@ One of those useful objects is the [ConnectionManager](ConnectionManager-API), w
 
 * [Broadcast Example](Example---Broadcast)
 
+* [Chat Example](Example---Chat)
+
 ## JavaScript WebSocket Client
 
 * [JavaScript WebSocket 101](JavaScript-WebSocket-101)
