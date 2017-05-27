@@ -113,23 +113,26 @@ This is a simple page that creates a JavaScript WebSocket client and connects to
     param name="channel" default="default";
 </cfscript>
 
-<!-- JavaScript follows !-->
-<script>
-    var channel  = "<cfset echo(channel)>";
-    var endpoint = "/ws/chat/" + channel;
-    var protocol = (document.location.protocol == "https:") ? "wss://" : "ws://";
-    var url      = protocol + document.location.host + endpoint;
 
-    var wschat   = new WebSocket(url);
+<cfoutput>
+    <!--- JavaScript follows !--->
+    <script>
+        var channel  = "#channel#";
+        var endpoint = "/ws/chat/" + channel;
+        var protocol = (document.location.protocol == "https:") ? "wss://" : "ws://";
 
-    var log = function(evt){
-        console.log(evt.data ? JSON.parse(evt.data) : evt);
-    };
-    wschat.onopen    = log;
-    wschat.onmessage = log;
-    wschat.onerror   = log;
-    wschat.onclose   = log;
+        var wschat   = new WebSocket(protocol + document.location.host + endpoint);
 
-    document.write("<p>WebSocket [wschat] connected to " + url);
-</script>
+        var log = function(evt){
+            console.log(evt.data ? JSON.parse(evt.data) : evt);
+        };
+        wschat.onopen    = log;
+        wschat.onmessage = log;
+        wschat.onerror   = log;
+        wschat.onclose   = log;
+
+        document.title   = `#Session.username# on ${channel}`;
+        document.write(`<p>[wschat] connected to "${channel}" as "#Session.username#"`);
+    </script>
+</cfoutput>
 ```
