@@ -1,4 +1,4 @@
-This example shows how to set up a Chat Server using the websocket extension.  It consists of 3 files. 
+This example shows how to set up a Chat Server using the websocket extension.  The example consists of 3 files, but its core is the file `ChatListener.cfc`.
 
 In this example we use the path-parameter `{channel}` in the endpoint (`/ws/chat/{channel}`), which automatically subscribes every incoming connection to the `channel` specified by the URL's path parameter, e.g. a connection to `/ws/chat/support` will be subscribed to the channel `support`.
 
@@ -8,7 +8,7 @@ Then use the JavaScript object `wschat` according to the [JavaScript WebSocket A
 
 ### ChatListener.cfc
 
-The main file  in this example is `ChatListener.cfc` which implements the [Listener Component API](Listener-Component-API):
+The main file in this example is `ChatListener.cfc` which implements the [Listener Component API](Listener-Component-API):
 
 ```javascript
 /** ChatListener.cfc */
