@@ -1,4 +1,8 @@
-This example shows how to set up a Chat Server using the websocket extension.  The main file  in this example is `ChatListener.cfc` which implements the [Listener Component API](Listener-Component-API):
+This example shows how to set up a Chat Server using the websocket extension.  It consists of 3 files. 
+
+### ChatListener.cfc
+
+The main file  in this example is `ChatListener.cfc` which implements the [Listener Component API](Listener-Component-API):
 
 ```javascript
 /** ChatListener.cfc */
@@ -63,6 +67,22 @@ component {
         arguments.data.timestamp = getTickCount();
 
         connMgr.broadcast(chanId, serializeJson(arguments.data));
+    }
+}
+```
+
+### Application.cfc 
+
+As before, we use Application.cfc's onApplicationStart() to register the websocket endpoint, `/ws/chat/{channel}`, with an instance of `ChatListener.cfc`
+
+```javascript
+component {
+
+    this.name = "websocket_chat";
+
+    function onApplicationStart(){
+
+        WebsocketRegister("/ws/chat/{channel}", new ChatListener());
     }
 }
 ```
