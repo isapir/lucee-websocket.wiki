@@ -1,4 +1,4 @@
-This example shows how to set up a Chat Server using the websocket extension.  The main file  in this example is the `ChatListener.cfc` which implements the [Listener Component API](Listener-Component-API):
+This example shows how to set up a Chat Server using the websocket extension.  The main file  in this example is `ChatListener.cfc` which implements the [Listener Component API](Listener-Component-API):
 
 ```javascript
 /** ChatListener.cfc */
