@@ -1,4 +1,4 @@
-This example shows how to set up a Chat Server using the websocket extension.  The example consists of 3 files, but its core is the file `ChatListener.cfc`.
+This example shows how to write a multi-channel Chat Server using the Lucee WebSocket Extension.  The example consists of 3 files, but its core is the file `ChatListener.cfc`.
 
 In this example we use the path-parameter `{channel}` in the endpoint (`/ws/chat/{channel}`), which automatically subscribes every incoming connection to the `channel` specified by the URL's path parameter, e.g. a connection to `/ws/chat/support` will be subscribed to the channel `support`.
 
