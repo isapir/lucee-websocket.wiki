@@ -136,3 +136,7 @@ This is a simple page that creates a JavaScript WebSocket client and connects to
     </script>
 </cfoutput>
 ```
+
+Watch Chat Server Example Video Tutorial at:
+
+[![Chat Server Example Video](http://img.youtube.com/vi/rvB7PcNylVY/0.jpg)](http://www.youtube.com/watch?v=rvB7PcNylVY "Lucee WebSockets - Getting Started")
