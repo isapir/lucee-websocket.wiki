@@ -35,7 +35,7 @@ component {
     /**
     * Notifies the channel subscribers to the channel that the user has disconnected
     */
-    function onClose(websocket, endpointConfig, sessionScope, applicationScope){
+    function onClose(websocket, closeReason, sessionSCope, applicationScope){
 
         this.notifyChannel(
              arguments.websocket
