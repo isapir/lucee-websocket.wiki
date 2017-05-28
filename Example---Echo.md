@@ -83,3 +83,7 @@ wsecho.send("Hello Lucee WebSockets at " + (new Date()).getTime());
     .mt2m { margin-top: 2em; }
 </style>
 ```
+
+Watch Getting Started Video Tutorial at:
+
+[![Getting Started with Lucee WebSockets](http://img.youtube.com/vi/r2s2kGQVZqg/0.jpg)](http://www.youtube.com/watch?v=r2s2kGQVZqg "Lucee WebSockets - Getting Started")
